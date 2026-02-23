@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+        <div>
+            <h2>Dashboard Overview</h2>
+            <p>Monitor system performance and call activity</p>
+        </div>
+        <div class="date-box">
+            <span>📅 Today</span>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon blue"><i class="fas fa-phone"></i></div>
+            <div>
+                <h4>Total Calls</h4>
+                <h2>1,200</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green"><i class="fas fa-signal"></i></div>
+            <div>
+                <h4>Active Calls</h4>
+                <h2>23</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon purple"><i class="fas fa-check"></i></div>
+            <div>
+                <h4>Completed</h4>
+                <h2>980</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon red"><i class="fas fa-times"></i></div>
+            <div>
+                <h4>Dropped</h4>
+                <h2>197</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Chart Section -->
+    <div class="chart-section">
+        <div class="chart-header">
+            <h3>Weekly Call Activity</h3>
+        </div>
+        <canvas id="callChart"></canvas>
+    </div>
+
+</div>
+
+
+<script>
+const ctx = document.getElementById('callChart');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+            label: 'Calls',
+            data: [120, 190, 300, 250, 220, 310, 400],
+            borderColor: '#4e73df',
+            backgroundColor: 'rgba(78,115,223,0.08)',
+            tension: 0.4,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } }
+    }
+});
+</script>
+
+{% endblock %}

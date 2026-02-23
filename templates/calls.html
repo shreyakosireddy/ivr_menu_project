@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="microsip-wrapper">
+
+    <!-- TOP TABS -->
+    <div class="top-tabs">
+        <span class="active-tab">Phone</span>
+        <span>Logs</span>
+        <span>Contacts</span>
+    </div>
+
+    <div class="microsip-container">
+
+        <!-- PHONE PANEL -->
+        <div class="phone-panel">
+
+            <input type="text" id="numberInput" class="number-input" placeholder="Enter number..." readonly>
+
+            <div class="dialpad">
+                <button onclick="press('1')">1</button>
+                <button onclick="press('2')">2</button>
+                <button onclick="press('3')">3</button>
+
+                <button onclick="press('4')">4</button>
+                <button onclick="press('5')">5</button>
+                <button onclick="press('6')">6</button>
+
+                <button onclick="press('7')">7</button>
+                <button onclick="press('8')">8</button>
+                <button onclick="press('9')">9</button>
+
+                <button onclick="press('*')">*</button>
+                <button onclick="press('0')">0</button>
+                <button onclick="press('#')">#</button>
+            </div>
+
+            <div class="extra-row">
+                <button onclick="clearNumber()">C</button>
+                <button onclick="press('+')">+</button>
+            </div>
+
+            <button class="call-btn" onclick="startCall()">Call</button>
+
+            <div class="volume-row">
+                <label>Speaker</label>
+                <input type="range">
+            </div>
+
+            <div class="volume-row">
+                <label>Mic</label>
+                <input type="range">
+            </div>
+
+        </div>
+
+
+        <!-- CONFIG PANEL -->
+        <div class="config-panel">
+
+            <h3>Account Settings</h3>
+
+            <label>Server</label>
+            <input type="text" placeholder="192.168.1.10">
+
+            <label>Port</label>
+            <input type="text" placeholder="5060">
+
+            <label>Username</label>
+            <input type="text" placeholder="Extension">
+
+            <label>Password</label>
+            <input type="password" placeholder="Password">
+
+            <label>Transport</label>
+            <select>
+                <option>UDP</option>
+                <option>TCP</option>
+                <option>TLS</option>
+            </select>
+
+            <button class="save-btn">Save</button>
+
+        </div>
+
+    </div>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+        Status: Disconnected
+    </div>
+
+</div>
+
+
+<script>
+function press(value) {
+    document.getElementById("numberInput").value += value;
+}
+
+function clearNumber() {
+    document.getElementById("numberInput").value = "";
+}
+
+function startCall() {
+    let number = document.getElementById("numberInput").value;
+    if(number === ""){
+        alert("Enter number first");
+    } else {
+        alert("Calling " + number);
+    }
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IVR Admin Dashboard</title>
+
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">VoiceGate IVR</div>
+
+        <nav>
+            <a href="/" class="active">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </a>
+
+            <a href="/calls">
+                <i class="fas fa-phone"></i> Calls
+            </a>
+
+            <a href="#">
+                <i class="fas fa-bars"></i> Menus
+            </a>
+
+            <a href="#">
+                <i class="fas fa-user"></i> Agents
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Section -->
+    <div class="main">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <h3>Welcome, Admin</h3>
+            <div>🔔</div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="page-content">
+            {% block content %}{% endblock %}
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
